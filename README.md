@@ -1,4 +1,4 @@
-﻿# OmniDRC
+# OmniDRC
 
 OmniDRC is an early-stage design rule checking (DRC) hotspot prediction framework for VLSI physical design. It predicts a tile-wise DRC risk map from physical layout features and combines omnidirectional congestion perception, topology-numerical collaborative optimization, and physical variation robustness.
 
@@ -15,19 +15,19 @@ This repository contains the training and evaluation code used for OmniDRC on th
 
 ```text
 OmniDRC/
-├── datasets/              # Dataset loaders and augmentation pipeline
-├── files/                 # Train/test split files for CircuitNet N14/N28
-├── models/                # OmniDRC model and baseline model definitions
-├── utils/                 # Config, loss, and metric utilities
-├── configs/               # Example JSON configuration files
-├── pretrained_weights/    # Put pretrained checkpoints here, not tracked by git
-├── work_dir/              # Training/testing outputs, not tracked by git
-├── train.py               # Training entry point
-├── test.py                # Evaluation entry point
-├── Run_Train_and_Test.py  # Experiment workflow helper
-├── harvest_sota_metrics.py
-├── requirements.txt
-└── environment.yml
+|-- datasets/              # Dataset loaders and augmentation pipeline
+|-- files/                 # Train/test split files for CircuitNet N14/N28
+|-- models/                # OmniDRC model and baseline model definitions
+|-- utils/                 # Config, loss, and metric utilities
+|-- configs/               # Example JSON configuration files
+|-- pretrained_weights/    # Put pretrained checkpoints here, not tracked by git
+|-- work_dir/              # Training/testing outputs, not tracked by git
+|-- train.py               # Training entry point
+|-- test.py                # Evaluation entry point
+|-- Run_Train_and_Test.py  # Experiment workflow helper
+|-- harvest_sota_metrics.py
+|-- requirements.txt
+`-- environment.yml
 ```
 
 ## Environment
@@ -39,7 +39,15 @@ A typical conda setup is:
 ```bash
 conda create -n omnidrc python=3.8 -y
 conda activate omnidrc
-conda install -y pytorch==2.4.1 torchvision==0.20.0 torchaudio==2.4.1 pytorch-cuda=11.8 -c pytorch -c nvidia
+conda install -y pytorch==2.4.1 torchvision torchaudio==2.4.1 pytorch-cuda=11.8 -c pytorch -c nvidia
+pip install -r requirements.txt
+```
+
+Alternatively, create the base conda environment from `environment.yml` and then install the pip dependencies:
+
+```bash
+conda env create -f environment.yml
+conda activate omnidrc
 pip install -r requirements.txt
 ```
 
@@ -51,12 +59,12 @@ OmniDRC uses the DRC task of CircuitNet-N28. Download the DRC data from the offi
 
 ```text
 data/CircuitNet/N28/DRC/
-├── feature/
-│   ├── *.npy
-│   └── ...
-└── label/
-    ├── *.npy
-    └── ...
+|-- feature/
+|   |-- *.npy
+|   `-- ...
+`-- label/
+    |-- *.npy
+    `-- ...
 ```
 
 The split files in `files/` contain relative paths such as:
@@ -69,19 +77,19 @@ If your data is stored elsewhere, pass `--dataroot /path/to/CircuitNet/N28/DRC` 
 
 ## Pretrained Backbone
 
-The default configuration expects a VMamba checkpoint at:
+The default configuration looks for an optional VMamba checkpoint at:
 
 ```text
 pretrained_weights/vmamba_tiny_e292.pth
 ```
 
-Place the checkpoint there, or override the path with:
+If this file is absent, OmniDRC prints a warning and trains from scratch. For reproducing the paper setting, place the VMamba checkpoint at the default path or override it with:
 
 ```bash
 --load_ckpt_path /path/to/vmamba_tiny_e292.pth
 ```
 
-The `pretrained_weights/` directory is intentionally ignored by git.
+Checkpoint files are intentionally not tracked by git. If pretrained or trained weights need to be shared, use a GitHub Release, cloud drive, or model-hosting link instead of committing `.pth` files to the repository.
 
 ## Training
 
