@@ -1,0 +1,17 @@
+addict==2.4.0
+causal-conv1d==1.4.0
+dynamic-network-architectures==0.4.2
+einops==0.8.1
+fsspec==2025.3.0
+hf-xet==1.1.7
+huggingface-hub==0.34.4
+mamba-ssm==2.2.2
+mmcv-full==1.7.2
+ninja==1.13.0
+opencv-python==4.12.0.88
+regex==2024.11.6
+safetensors==0.5.3
+tokenizers==0.20.3
+tomli==2.2.1
+transformers==4.46.3
+yapf==0.43.0

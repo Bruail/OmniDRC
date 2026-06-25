@@ -1,0 +1,31 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Training outputs
+work_dir/
+logs/
+*.log
+
+# Data and checkpoints
+data/
+pretrained_weights/*.pth
+pretrained_weights/*.pt
+pretrained_weights/*.ckpt
+*.npy
+
+# Temporary metric outputs
+roc_prc.csv
+tpr_fpr_*.csv
+harvest_tpr_at_fpr_results.csv
+
